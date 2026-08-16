@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tea Leaf Disease Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="page">
+        <section class="card">
+
+            <div class="header">
+                <div class="logo">🍃</div>
+                <div>
+                    <p class="eyebrow">AI POWERED AGRICULTURE</p>
+                    <h1>Tea Leaf <span>Disease Detection</span></h1>
+                    <p class="subtitle">
+                        Upload a tea leaf image and let the AI identify possible diseases.
+                    </p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="upload-form">
+
+                <label for="file" class="upload-box">
+                    <div class="upload-icon">📸</div>
+                    <strong>Upload Tea Leaf Image</strong>
+                    <span>Click here to choose an image</span>
+                    <small>JPG, JPEG or PNG</small>
+                    <input type="file" id="file" name="file" accept="image/*" required>
+                </label>
+
+                <button type="submit" class="predict-btn">
+                    <span>🔍</span> Analyze Leaf
+                </button>
+            </form>
+
+            {% if image_filename %}
+            <div class="section">
+                <div class="section-title">
+                    <span>📷</span>
+                    <h2>Uploaded Image</h2>
+                </div>
+
+                <div class="image-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/' + image_filename) }}"
+                         alt="Uploaded tea leaf">
+                </div>
+            </div>
+            {% endif %}
+
+            {% if prediction %}
+            <div class="result-card">
+
+                <div class="result-heading">
+                    <span class="result-icon">🧪</span>
+                    <div>
+                        <p class="eyebrow">AI ANALYSIS COMPLETE</p>
+                        <h2>Prediction Result</h2>
+                    </div>
+                </div>
+
+                <div class="result-grid">
+
+                    <div class="result-item">
+                        <span class="result-label">Detected Condition</span>
+                        <strong class="disease">{{ prediction }}</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Confidence</span>
+                        <strong class="confidence">{{ confidence }}%</strong>
+
+                        <div class="progress">
+                            <div class="progress-bar"
+                                 style="width: {{ confidence }}%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="recommendation">
+                    <div class="recommendation-icon">💡</div>
+                    <div>
+                        <h3>Recommended Action</h3>
+                        <p>{{ recommendation }}</p>
+                    </div>
+                </div>
+
+            </div>
+            {% endif %}
+
+            <footer>
+                <span>🌱 Tea Leaf Disease Detection</span>
+                <span>Powered by CNN &amp; Flask</span>
+            </footer>
+
+        </section>
+    </main>
+
+    <script>
+        // Show selected filename and small visual feedback.
+        const fileInput = document.getElementById("file");
+        const uploadBox = document.querySelector(".upload-box");
+
+        if (fileInput) {
+            fileInput.addEventListener("change", function () {
+                if (this.files.length > 0) {
+                    uploadBox.classList.add("selected");
+                    uploadBox.querySelector("strong").textContent =
+                        this.files[0].name;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

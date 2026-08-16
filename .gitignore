@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env
+
+# Trained model - too large for normal GitHub
+InceptionV3_model_Adam_Tea.h5
+
+# Temporary uploaded prediction images
+static/uploads/*

@@ -1,0 +1,6 @@
+Flask
+tensorflow==2.21.0
+tf-keras==2.21.0
+numpy==1.26.4
+Pillow
+h5py==3.14.0
